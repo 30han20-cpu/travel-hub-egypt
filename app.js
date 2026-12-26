@@ -87,7 +87,7 @@
     var companyName = (company && company.value.trim()) || '';
     var pkg = (select && select.value) || '';
     var lines = [
-      'السلام عليكم، أنا من شركة ' + (companyName || '…') + '.',
+      'السلام عليكم، أنا من ' + (companyName || '…') + '.',
       'حابب أشترك في باقة ' + (pkg || '…') + ' في TRAVEL HUB EGYPT.',
       'محتاج تفاصيل الدفع والاشتراك.'
     ];
