@@ -2,7 +2,6 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '201509025388'; // 01509025388 with +20
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
 
@@ -32,98 +31,53 @@
     });
   }
 
-  /* ---------- copy the payment number ---------- */
-  var copyBtn = document.getElementById('copyBtn');
-  var payNumber = document.getElementById('payNumber');
-  var PAY = '01509025388';
-
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (err) {
-      ok = false;
-    }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyNumber() {
-    var text = (payNumber && payNumber.textContent.trim()) || PAY;
-    function done() {
-      toast('تم نسخ الرقم ' + text);
-      if (copyBtn) {
-        copyBtn.textContent = 'تم النسخ ✓';
-        setTimeout(function () { copyBtn.textContent = 'نسخ الرقم'; }, 2200);
-      }
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(function () {
-        if (legacyCopy(text)) { done(); } else { toast('الرقم: ' + text); }
-      });
-    } else if (legacyCopy(text)) {
-      done();
-    } else {
-      toast('الرقم: ' + text);
-    }
-  }
-  if (copyBtn) copyBtn.addEventListener('click', copyNumber);
-
-  /* ---------- package pick + WhatsApp message ---------- */
+  /* ---------- الخطوة الأولى: اسم الشركة + الباقة → صفحة الدفع ---------- */
   var form = document.getElementById('subForm');
   var company = document.getElementById('companyName');
   var select = document.getElementById('packageSelect');
-  var waBtn = document.getElementById('waBtn');
+  var payBtn = document.getElementById('payBtn');
   var hint = document.getElementById('formHint');
 
-  function waLink() {
+  function payLink() {
     var companyName = (company && company.value.trim()) || '';
     var pkg = (select && select.value) || '';
-    var lines = [
-      'السلام عليكم، أنا من ' + (companyName || '…') + '.',
-      'حابب أشترك في باقة ' + (pkg || '…') + ' في TRAVEL HUB EGYPT.',
-      'محتاج تفاصيل الدفع والاشتراك.'
-    ];
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+    var url = '/pay?company=' + encodeURIComponent(companyName) + '&pkg=' + encodeURIComponent(pkg);
+    return url;
   }
 
-  function refreshWa() {
-    if (waBtn) waBtn.href = waLink();
+  function refreshPay() {
+    if (!payBtn) return;
+    var companyName = company ? company.value.trim() : '';
+    var pkg = select ? select.value : '';
+    payBtn.href = (companyName && pkg) ? payLink() : '/pay';
   }
 
   if (company) {
     company.addEventListener('input', function () {
       company.classList.remove('invalid');
-      refreshWa();
+      refreshPay();
     });
   }
   if (select) {
     select.addEventListener('change', function () {
       select.classList.remove('invalid');
-      refreshWa();
+      refreshPay();
     });
   }
 
-  if (waBtn) {
-    waBtn.addEventListener('click', function (e) {
+  if (payBtn) {
+    payBtn.addEventListener('click', function (e) {
       var companyName = company ? company.value.trim() : '';
       var pkg = select ? select.value : '';
       if (!companyName || !pkg) {
         e.preventDefault();
         if (!companyName && company) company.classList.add('invalid');
         if (!pkg && select) select.classList.add('invalid');
-        if (hint) hint.textContent = 'اكتب اسم الشركة واختار الباقة الأول عشان الرسالة تطلع كاملة.';
+        if (hint) hint.textContent = 'اكتب اسم الشركة واختار الباقة الأول عشان تفتح صفحة الدفع.';
         toast('اكتب اسم الشركة واختار الباقة الأول');
         return;
       }
-      refreshWa();
+      payBtn.href = payLink();
     });
   }
 
@@ -134,13 +88,13 @@
       var pkg = btn.getAttribute('data-package');
       if (select && pkg) {
         for (var i = 0; i < select.options.length; i++) {
-          if (select.options[i].value.indexOf(pkg) === 0) {
+          if (select.options[i].value === pkg) {
             select.selectedIndex = i;
             break;
           }
         }
         select.classList.remove('invalid');
-        refreshWa();
+        refreshPay();
       }
       var target = document.getElementById('payment');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -148,7 +102,7 @@
     });
   });
 
-  refreshWa();
+  refreshPay();
 
   /* ---------- reveal on scroll ---------- */
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -185,5 +139,67 @@
     scan();
     setTimeout(scan, 500);
     setTimeout(scan, 1600);
+  }
+})();
+
+/* ---------- PWA: تثبيت التطبيق + service worker ---------- */
+(function () {
+  'use strict';
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+
+  var bar = document.getElementById('installBar');
+  var text = document.getElementById('installText');
+  var btn = document.getElementById('installBtn');
+  var close = document.getElementById('installClose');
+  var deferred = null;
+
+  function show() {
+    if (!bar) return;
+    bar.classList.add('show');
+    document.body.classList.add('has-install');
+  }
+  function hide() {
+    if (!bar) return;
+    bar.classList.remove('show');
+    document.body.classList.remove('has-install');
+  }
+
+  if (close) close.addEventListener('click', hide);
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (btn) btn.hidden = false;
+    show();
+  });
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () {
+        deferred = null;
+        hide();
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    hide();
+  });
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (isIOS && !standalone) {
+    if (text) text.textContent = 'لتثبيت التطبيق على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».';
+    if (btn) btn.hidden = true;
+    setTimeout(show, 1500);
   }
 })();

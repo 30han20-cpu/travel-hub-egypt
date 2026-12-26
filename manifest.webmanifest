@@ -1,0 +1,22 @@
+{
+  "name": "TRAVEL HUB EGYPT — ملتقى التسويق السياحي المصري",
+  "short_name": "TRAVEL HUB",
+  "description": "منصتك لتسويق خدمات شركات السياحة والسفر — باقات تسويق وإدارة صفحة وواتساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1D37",
+  "theme_color": "#0A1D37",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "صفحة الدفع", "url": "/pay" },
+    { "name": "الباقات", "url": "/#packages" }
+  ]
+}

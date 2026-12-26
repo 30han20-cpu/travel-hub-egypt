@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الدفع — TRAVEL HUB EGYPT</title>
+<meta name="description" content="صفحة دفع اشتراك TRAVEL HUB EGYPT: اختار إنستاباي أو محفظة موبايل، حوّل المبلغ، ارفع صورة التحويل، وابعتلنا على واتساب.">
+<meta name="theme-color" content="#0A1D37">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRAVEL HUB">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="pay-page">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="TRAVEL HUB EGYPT">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img">
+          <circle cx="25" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="39" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M32 17c5 4 8 9 8 15s-3 11-8 15c-5-4-8-9-8-15s3-11 8-15z" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+          <path d="M46 20l7 3-9 5-3-5 5-3z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>TRAVEL HUB</strong>
+        <span>EGYPT</span>
+      </span>
+    </a>
+    <a class="btn btn-ghost btn-sm pay-back" href="/#payment">رجوع للرئيسية</a>
+  </div>
+</header>
+
+<main class="pay-main">
+  <div class="wrap narrow">
+
+    <div class="pay-hero">
+      <p class="eyebrow">الخطوة ٢ من ٢</p>
+      <h1>صفحة الدفع</h1>
+      <p class="section-sub">حوّل قيمة الاشتراك على رقم المنصة، ارفع صورة التحويل، وبعدها ابعتلنا على واتساب.</p>
+    </div>
+
+    <div class="sum-card">
+      <h2>ملخص الاشتراك</h2>
+      <div class="sum-row"><span>الشركة</span><b id="sumCompany">…</b></div>
+      <div class="sum-row"><span>الباقة</span><b id="sumPackage">…</b></div>
+      <div class="sum-row total"><span>المبلغ</span><b id="sumAmount">…</b></div>
+    </div>
+
+    <div class="missing-box" id="missingBox" hidden>
+      <p>مفيش باقة متحددة. <a href="/#payment">ارجع للصفحة الرئيسية</a>، اكتب اسم الشركة واختار الباقة، وبعدها هتفتح صفحة الدفع تاني.</p>
+    </div>
+
+    <div id="payFlow">
+
+      <section class="pay-step" id="step1" aria-labelledby="step1Title">
+        <h2 id="step1Title"><span class="step-label">الخطوة ١</span> اختار طريقة التحويل</h2>
+
+        <div class="methods" role="group" aria-label="طريقة التحويل">
+          <button type="button" class="method" data-method="إنستاباي (InstaPay)">
+            إنستاباي
+            <small>InstaPay</small>
+          </button>
+          <button type="button" class="method" data-method="محفظة موبايل">
+            محفظة موبايل
+            <small>فودافون كاش / اتصالات / أورنج / وي</small>
+          </button>
+        </div>
+
+        <div class="pay-number" id="numberBox" hidden>
+          <span class="label">رقم التحويل</span>
+          <span class="value" id="payNumber" dir="ltr">01509025388</span>
+          <button class="btn btn-gold btn-sm copy-btn" id="copyBtn" type="button">نسخ الرقم</button>
+        </div>
+
+        <p class="pay-hint" id="methodHint">اختار طريقة التحويل الأول عشان رقم التحويل يظهر.</p>
+
+        <button class="btn btn-gold btn-block" id="doneBtn" type="button" disabled>تم التحويل</button>
+      </section>
+
+      <section class="pay-step" id="step2" aria-labelledby="step2Title" hidden>
+        <h2 id="step2Title"><span class="step-label">الخطوة ٢</span> ارفع صورة التحويل</h2>
+
+        <label class="upload" for="receipt">
+          <span>اختار صورة أو سكرين التحويل</span>
+          <small>صورة من المعرض أو من ملفات الموبايل</small>
+        </label>
+        <input id="receipt" type="file" accept="image/*" hidden>
+
+        <div class="preview" id="previewWrap" hidden>
+          <img id="preview" alt="صورة التحويل المرفوعة">
+        </div>
+
+        <button class="btn btn-gold btn-block" id="waSend" type="button" disabled>ابعت على واتساب</button>
+
+        <p class="pay-hint" id="shareHint" hidden>لو واتساب فتح من غير الصورة: ارفق صورة التحويل بنفسك من المعرض في المحادثة، والرسالة هتكون جاهزة فيها اسم الشركة والباقة والمبلغ.</p>
+      </section>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="25" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="39" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M46 20l7 3-9 5-3-5 5-3z" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <strong>TRAVEL HUB EGYPT</strong>
+        <p>منصتك لتسويق خدمات شركات السياحة والسفر</p>
+      </div>
+    </div>
+    <p class="copyright">© ٢٠٢٦ TRAVEL HUB EGYPT — كل الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<div class="install-bar" id="installBar" role="region" aria-label="تثبيت التطبيق">
+  <p id="installText">ثبّت TRAVEL HUB EGYPT على موبايلك للوصول السريع.</p>
+  <button class="btn btn-gold btn-sm" id="installBtn" type="button">تثبيت</button>
+  <button class="install-close" id="installClose" type="button" aria-label="إغلاق">×</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/pay.js"></script>
+</body>
+</html>
