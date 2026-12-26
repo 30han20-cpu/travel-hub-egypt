@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إحصائيات TRAVEL HUB EGYPT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1D37">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1D37; --navy2:#12294a; --navy3:#0e2340;
+    --gold:#d4af37; --gold2:#f0d071;
+    --ink:#0f1c30; --muted:#6b7a90; --line:#e3e8f0;
+    --bg:#f5f7fb; --card:#fff; --green:#1f9d55; --red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px}
+  a{color:inherit}
+  .topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 0;box-shadow:0 2px 14px rgba(10,29,55,.18)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand b{display:block;font-size:17px;letter-spacing:.5px}
+  .brand span{display:block;font-size:12px;color:var(--gold2);letter-spacing:2px}
+  .brand .mark{width:38px;height:38px;color:var(--gold)}
+  .top-actions{display:flex;gap:8px}
+  .btn{border:0;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--gold);color:var(--navy);transition:.15s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .btn.sm{padding:6px 12px;font-size:13px}
+  main{padding:26px 0 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(15,28,48,.05)}
+  .auth{max-width:420px;margin:40px auto}
+  .auth h1{font-size:21px;margin:0 0 6px}
+  .auth p.sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+  label.f{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+  input.f{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+  input.f:focus{outline:2px solid rgba(212,175,55,.45);border-color:var(--gold)}
+  .row-btn{margin-top:14px}
+  .row-btn .btn{width:100%;padding:12px}
+  .err{margin-top:12px;color:var(--red);font-size:14px;font-weight:700;min-height:18px}
+  .ok{color:var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi .t{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .kpi .v{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+  .kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+  .kpi.gold{border-color:rgba(212,175,55,.55);background:linear-gradient(180deg,#fffdf5,#fff)}
+  h2.sec{font-size:17px;margin:26px 0 12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:12.5px;color:var(--muted);font-weight:700;background:#fafbfe}
+  tbody tr:hover{background:#fcfdff}
+  .tbl-wrap{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2f9;color:#3a4a63}
+  .pill.view{background:#e8f1ff;color:#1b5fb8}
+  .pill.pkg{background:#fff5da;color:#8a6508}
+  .pill.pay{background:#e9f7ee;color:#1f7a45}
+  .pill.method{background:#f0ecff;color:#5238b5}
+  .pill.proof{background:#e6f7f9;color:#0d6b78}
+  .pill.wa_send,.pill.contact_wa{background:#e7f8ec;color:#12803c}
+  .pill.contact_call{background:#fdeceb;color:#a2352a}
+  .funnel{display:flex;flex-direction:column;gap:10px}
+  .fstep{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:14px}
+  .fbar{height:22px;background:#eef2f9;border-radius:8px;overflow:hidden}
+  .fbar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold));border-radius:8px}
+  .fnum{font-weight:800;text-align:left}
+  .muted{color:var(--muted)}
+  .empty{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .stamp{font-size:12.5px;color:var(--muted)}
+  [hidden]{display:none!important}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="25" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="39" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M46 20l7 3-9 5-3-5 5-3z" fill="currentColor"/>
+      </svg>
+      <div><b>TRAVEL HUB EGYPT</b><span>لوحة الإحصائيات</span></div>
+    </div>
+    <div class="top-actions" id="topActions" hidden>
+      <button class="btn ghost sm" id="refreshBtn" type="button">تحديث</button>
+      <button class="btn ghost sm" id="logoutBtn" type="button">خروج</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- الدخول -->
+  <section class="card auth" id="loginView" hidden>
+    <h1>دخول اللوحة</h1>
+    <p class="sub">اللوحة دي خاصة بإدارة TRAVEL HUB EGYPT. اكتب كلمة السر عشان تشوف الأرقام.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="f" for="pw">كلمة السر</label>
+      <input class="f" id="pw" type="password" name="password" autocomplete="current-password" required>
+      <div class="row-btn"><button class="btn" id="loginBtn" type="submit">دخول</button></div>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </section>
+
+  <!-- الإعداد الأول -->
+  <section class="card auth" id="setupView" hidden>
+    <h1>إعداد كلمة سر اللوحة</h1>
+    <p class="sub">الخطوة دي بتتعمل مرة واحدة بس. بعدها زرار الدخول بس هو اللي شغال.</p>
+    <form id="setupForm" autocomplete="off">
+      <label class="f" for="setupKey">كود الإعداد</label>
+      <input class="f" id="setupKey" type="text" autocomplete="off" dir="ltr" required>
+      <label class="f" for="setupPw" style="margin-top:12px">كلمة السر</label>
+      <input class="f" id="setupPw" type="password" name="password" autocomplete="new-password" required>
+      <div class="row-btn"><button class="btn" id="setupBtn" type="submit">حفظ كلمة السر</button></div>
+      <div class="err" id="setupErr"></div>
+    </form>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="dashView" hidden>
+
+    <div class="kpis">
+      <div class="kpi gold"><div class="t">زوار فريدين (كل الوقت)</div><div class="v" id="kVisitors">—</div><div class="s" id="kVisitorsSub"></div></div>
+      <div class="kpi"><div class="t">زيارات الصفحة الرئيسية</div><div class="v" id="kVisits">—</div><div class="s">مرة فتح للصفحة</div></div>
+      <div class="kpi"><div class="t">زوار النهاردة</div><div class="v" id="kVisitorsToday">—</div><div class="s" id="kVisitsToday">—</div></div>
+      <div class="kpi"><div class="t">آخر ٧ أيام</div><div class="v" id="kVisitorsWeek">—</div><div class="s" id="kVisitsWeek">—</div></div>
+      <div class="kpi"><div class="t">وصلوا صفحة الدفع</div><div class="v" id="kPay">—</div><div class="s" id="kPaySub">—</div></div>
+      <div class="kpi"><div class="t">أكتر باقة اتشاخت</div><div class="v" id="kTopPkg" style="font-size:20px">—</div><div class="s" id="kTopPkgSub">—</div></div>
+    </div>
+
+    <h2 class="sec">مسار الزائر</h2>
+    <div class="card">
+      <div class="funnel" id="funnel"></div>
+      <p class="note">النسبة محسوبة من عدد الزوار الفريدين اللي دخلوا الموقع.</p>
+    </div>
+
+    <h2 class="sec">التفاعل</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="t">اختاروا باقة</div><div class="v" id="kPkgVisitors">—</div><div class="s" id="kPkgClicks">—</div></div>
+      <div class="kpi"><div class="t">رفعوا صورة تحويل</div><div class="v" id="kProofs">—</div><div class="s" id="kProofSub">—</div></div>
+      <div class="kpi"><div class="t">دوسوا «ابعت على واتساب»</div><div class="v" id="kWaSend">—</div><div class="s" id="kWaSendSub">—</div></div>
+      <div class="kpi"><div class="t">دوسوا واتساب (تواصل)</div><div class="v" id="kContactWa">—</div><div class="s">من قسم التواصل</div></div>
+      <div class="kpi"><div class="t">دوسوا اتصال</div><div class="v" id="kContactCall">—</div><div class="s">من قسم التواصل</div></div>
+    </div>
+
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <h2 class="sec">الباقات</h2>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table>
+            <thead><tr><th>الباقة</th><th>مرات الاختيار</th><th>زوار</th></tr></thead>
+            <tbody id="pkgTable"><tr><td colspan="3" class="empty">مفيش بيانات لسه</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec">طرق التحويل</h2>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table>
+            <thead><tr><th>الطريقة</th><th>مرات الاختيار</th><th>زوار</th></tr></thead>
+            <tbody id="methodTable"><tr><td colspan="3" class="empty">مفيش بيانات لسه</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <h2 class="sec" style="margin:0">آخر الأحداث</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn sm" id="csvBtn" type="button">تصدير CSV</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;margin-top:12px">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>الوقت</th><th>الحدث</th><th>الصفحة</th><th>الباقة</th><th>الطريقة</th><th>زائر</th><th>المصدر</th></tr></thead>
+          <tbody id="evTable"><tr><td colspan="7" class="empty">مفيش أحداث لسه</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="stamp" id="stamp"></p>
+
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var SUPABASE_URL = 'https://rdayrbnpeoariyogdynz.supabase.co';
+  var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkYXlyYm5wZW9hcml5b2dkeW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTk4NDksImV4cCI6MjExMzA3NTg0OX0.l9iX2MdjEUNN8ckff1oxCL1tFGKJ8CJq5DQUNNX4F7U';
+  var TOKEN_KEY = 'th_dash_token';
+
+  var KIND = {
+    view: 'زيارة صفحة',
+    pay: 'فتح صفحة الدفع',
+    pkg: 'اختيار باقة',
+    method: 'اختيار طريقة تحويل',
+    proof: 'رفع صورة تحويل',
+    wa_send: 'ضغط «ابعت على واتساب»',
+    contact_wa: 'ضغط واتساب (تواصل)',
+    contact_call: 'ضغط اتصال'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { token: '', stats: null, events: [] };
+
+  function rpc(fn, body) {
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+
+  function num(n) {
+    if (n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('en-US');
+  }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pct(a, b) {
+    if (!b) return '—';
+    return Math.round((a / b) * 100) + '%';
+  }
+
+  function dt(s) {
+    if (!s) return '—';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return '—';
+    try {
+      return d.toLocaleString('ar-EG', {
+        timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+    } catch (e) {
+      return d.toISOString().slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function show(view) {
+    $('loginView').hidden = view !== 'login';
+    $('setupView').hidden = view !== 'setup';
+    $('dashView').hidden = view !== 'dash';
+    $('topActions').hidden = view !== 'dash';
+  }
+
+  /* ---------- الدخول ---------- */
+  function login(pw) {
+    var btn = $('loginBtn');
+    btn.disabled = true;
+    $('loginErr').textContent = '';
+    return rpc('th_login', { p_password: pw }).then(function (token) {
+      if (!token) throw new Error('bad');
+      state.token = token;
+      try { sessionStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+      $('pw').value = '';
+      show('dash');
+      return load();
+    }).catch(function (err) {
+      show('login');
+      $('loginErr').textContent = String(err.message) === 'bad'
+        ? 'كلمة السر غلط. جرّب تاني.'
+        : 'مش قادر أوصل للسيرفر. جرّب تاني بعد شوية.';
+    }).then(function () { btn.disabled = false; });
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    login($('pw').value);
+  });
+
+  $('logoutBtn').addEventListener('click', function () {
+    var t = state.token;
+    state.token = '';
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    show('login');
+    if (t) rpc('th_logout', { p_token: t }).catch(function () {});
+  });
+
+  /* ---------- الإعداد الأول ---------- */
+  $('setupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('setupBtn');
+    btn.disabled = true;
+    $('setupErr').textContent = '';
+    rpc('th_setup', { p_password: $('setupPw').value, p_key: $('setupKey').value }).then(function (res) {
+      if (res && res.ok) {
+        $('setupErr').className = 'err ok';
+        $('setupErr').textContent = 'تم حفظ كلمة السر ✓ — سجّل الدخول بيها دلوقتي.';
+        $('setupPw').value = '';
+        setTimeout(function () {
+          $('setupErr').className = 'err';
+          $('setupErr').textContent = '';
+          history.replaceState(null, '', '/dashboard');
+          show('login');
+        }, 1400);
+      } else {
+        var code = res && res.error;
+        $('setupErr').textContent = code === 'already_set'
+          ? 'اللوحة متظبطة بالفعل — سجّل الدخول بكلمة السر.'
+          : (code === 'bad_key' ? 'كود الإعداد غلط.' : 'كلمة السر قصيرة (٨ حروف على الأقل).');
+      }
+    }).catch(function () {
+      $('setupErr').textContent = 'مش قادر أوصل للسيرفر. جرّب تاني.';
+    }).then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- تحميل البيانات ---------- */
+  function load() {
+    if (!state.token) return Promise.resolve();
+    return Promise.all([
+      rpc('th_stats', { p_token: state.token }),
+      rpc('th_events_page', { p_token: state.token, p_limit: 200 })
+    ]).then(function (out) {
+      var st = out[0], ev = out[1];
+      if (!st || st.ok !== true) {
+        try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        state.token = '';
+        show('login');
+        $('loginErr').textContent = 'الجلسة انتهت — سجّل الدخول تاني.';
+        return;
+      }
+      state.stats = st;
+      state.events = (ev && ev.events) || [];
+      render();
+    });
+  }
+
+  function render() {
+    var s = state.stats;
+    var vis = s.visitors || 0;
+
+    $('kVisitors').textContent = num(s.visitors);
+    $('kVisitorsSub').textContent = num(s.visits) + ' زيارة';
+    $('kVisits').textContent = num(s.visits);
+    $('kVisitorsToday').textContent = num(s.visitors_today);
+    $('kVisitsToday').textContent = num(s.visits_today) + ' زيارة النهاردة';
+    $('kVisitorsWeek').textContent = num(s.visitors_week);
+    $('kVisitsWeek').textContent = num(s.visits_week) + ' زيارة';
+    $('kPay').textContent = num(s.pay_visitors);
+    $('kPaySub').textContent = num(s.pay_views) + ' فتح للصفحة';
+    $('kTopPkg').textContent = s.top_package || '—';
+    var topRow = (s.packages || []).filter(function (p) { return p.pkg === s.top_package; })[0];
+    $('kTopPkgSub').textContent = topRow ? num(topRow.clicks) + ' مرة اختيار' : 'لسه محدش اختار';
+
+    $('kPkgVisitors').textContent = num(s.pkg_visitors);
+    $('kPkgClicks').textContent = num(s.pkg_clicks) + ' مرة اختيار';
+    $('kProofs').textContent = num(s.proofs);
+    $('kProofSub').textContent = num(s.proof_visitors) + ' زائر';
+    $('kWaSend').textContent = num(s.wa_sends);
+    $('kWaSendSub').textContent = num(s.wa_send_visitors) + ' زائر';
+    $('kContactWa').textContent = num(s.contact_wa);
+    $('kContactCall').textContent = num(s.contact_call);
+
+    /* مسار الزائر */
+    var steps = [
+      ['دخلوا الموقع', vis],
+      ['اختاروا باقة', s.pkg_visitors],
+      ['وصلوا صفحة الدفع', s.pay_visitors],
+      ['رفعوا صورة التحويل', s.proof_visitors],
+      ['دوسوا «ابعت على واتساب»', s.wa_send_visitors]
+    ];
+    var max = vis || 1;
+    $('funnel').innerHTML = steps.map(function (st) {
+      var w = Math.max(3, Math.round((st[1] || 0) / max * 100));
+      return '<div class="fstep"><div>' + esc(st[0]) + '</div>' +
+        '<div class="fbar"><i style="width:' + w + '%"></i></div>' +
+        '<div class="fnum">' + num(st[1]) + ' <span class="muted">(' + pct(st[1], vis) + ')</span></div></div>';
+    }).join('');
+
+    /* الباقات */
+    var pkgs = s.packages || [];
+    $('pkgTable').innerHTML = pkgs.length ? pkgs.map(function (p) {
+      return '<tr><td><b>' + esc(p.pkg) + '</b></td><td>' + num(p.clicks) + '</td><td>' + num(p.visitors) + '</td></tr>';
+    }).join('') : '<tr><td colspan="3" class="empty">مفيش بيانات لسه</td></tr>';
+
+    /* طرق التحويل */
+    var methods = s.methods || [];
+    $('methodTable').innerHTML = methods.length ? methods.map(function (m) {
+      return '<tr><td>' + esc(m.method) + '</td><td>' + num(m.clicks) + '</td><td>' + num(m.visitors) + '</td></tr>';
+    }).join('') : '<tr><td colspan="3" class="empty">مفيش بيانات لسه</td></tr>';
+
+    /* الأحداث */
+    var evs = state.events || [];
+    $('evTable').innerHTML = evs.length ? evs.map(function (e) {
+      var k = e.kind || '';
+      return '<tr><td>' + dt(e.ts) + '</td>' +
+        '<td><span class="pill ' + esc(k) + '">' + esc(KIND[k] || k) + '</span></td>' +
+        '<td dir="ltr">' + esc(e.page || '—') + '</td>' +
+        '<td>' + esc(e.pkg || '—') + '</td>' +
+        '<td>' + esc(e.method || '—') + '</td>' +
+        '<td dir="ltr">' + esc(e.visitor || '—') + '</td>' +
+        '<td class="muted" style="max-width:160px;overflow:hidden;text-overflow:ellipsis">' + esc(e.ref || 'مباشر') + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="empty">مفيش أحداث لسه</td></tr>';
+
+    $('stamp').textContent = 'آخر تحديث: ' + dt(s.generated_at);
+  }
+
+  /* ---------- تصدير CSV ---------- */
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  $('csvBtn').addEventListener('click', function () {
+    if (!state.token) return;
+    var btn = $('csvBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري التصدير…';
+    rpc('th_events_page', { p_token: state.token, p_limit: 5000 }).then(function (res) {
+      var evs = (res && res.events) || [];
+      var head = ['الوقت', 'الحدث', 'الكود', 'الصفحة', 'الباقة', 'طريقة التحويل', 'الزائر', 'المصدر', 'المتصفح'];
+      var lines = [head.map(csvCell).join(',')];
+      evs.forEach(function (e) {
+        lines.push([
+          e.ts, KIND[e.kind] || e.kind, e.kind, e.page, e.pkg, e.method, e.visitor, e.ref, e.ua
+        ].map(csvCell).join(','));
+      });
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var d = new Date();
+      a.href = url;
+      a.download = 'travel-hub-events-' + d.toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    }).catch(function () {
+      alert('التصدير فشل — جرّب تاني.');
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = 'تصدير CSV';
+    });
+  });
+
+  $('refreshBtn').addEventListener('click', function () { load(); });
+
+  /* ---------- البداية ---------- */
+  var setupMode = /(\?|&)setup=1/.test(location.search);
+  if (setupMode) {
+    show('setup');
+  } else {
+    var saved = '';
+    try { saved = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    if (saved) {
+      state.token = saved;
+      show('dash');
+      load().catch(function () { show('login'); });
+    } else {
+      show('login');
+    }
+  }
+
+  setInterval(function () {
+    if (state.token && !$('dashView').hidden) load().catch(function () {});
+  }, 60000);
+})();
+</script>
+</body>
+</html>
