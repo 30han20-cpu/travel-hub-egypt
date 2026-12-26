@@ -428,3 +428,5 @@ button{font-family:inherit}
 .install-close{background:transparent;border:0;color:rgba(255,255,255,.6);font-size:1.25rem;cursor:pointer;padding:0 2px;line-height:1}
 body.has-install .toast{bottom:108px}
 .install-bar [hidden]{display:none!important}
+.permo{display:inline-block;font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-start:4px;white-space:nowrap}
+.package.featured .permo{color:rgba(255,255,255,.62)}
