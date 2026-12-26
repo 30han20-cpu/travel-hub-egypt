@@ -6,11 +6,21 @@
   var PAY_NUMBER = '01509025388';
 
   var PACKAGES = {
-    'STARTER': { label: 'STARTER', price: 350 },
-    'BUSINESS': { label: 'BUSINESS', price: 700 },
-    'PREMIUM': { label: 'PREMIUM', price: 1200 },
-    'ELITE PARTNER': { label: 'ELITE PARTNER', price: 2000 },
-    'EXTRA': { label: 'خدمة إضافية خارج الباقات', price: null }
+    'STARTER': { label: 'STARTER', price: 350, unit: 'monthly' },
+    'BUSINESS': { label: 'BUSINESS', price: 700, unit: 'monthly' },
+    'PREMIUM': { label: 'PREMIUM', price: 1200, unit: 'monthly' },
+    'ELITE PARTNER': { label: 'ELITE PARTNER', price: 2000, unit: 'monthly' },
+    'PAGE': { label: 'إدارة صفحة الفيسبوك', price: 1500, unit: 'monthly' },
+    'WHATSAPP': { label: 'إدارة واتساب الشركة', price: 1000, unit: 'monthly' },
+    'PAGE+WHATSAPP': { label: 'إدارة الصفحة والواتساب', price: 2200, unit: 'monthly' },
+    'WEBSITE': { label: 'تصميم موقع للشركة', price: 1000, unit: 'once' },
+    'APP': { label: 'تصميم تطبيق للشركة أو تحويل الموقع إلى تطبيق', price: 1500, unit: 'once' },
+    'AD': { label: 'تصميم إعلان منفرد', price: 150, unit: 'once' },
+    'CONTENT': { label: 'كتابة محتوى إعلاني', price: 100, unit: 'once' },
+    'URGENT': { label: 'منشور إعلاني عاجل', price: 200, unit: 'once' },
+    'COVER': { label: 'تصميم غلاف للشركة', price: 250, unit: 'once' },
+    'CAMPAIGN': { label: 'حملة تسويقية خاصة', price: null, unit: 'once' },
+    'EXTRA': { label: 'خدمة إضافية خارج الباقات', price: null, unit: 'once' }
   };
 
   var toastEl = document.getElementById('toast');
@@ -35,7 +45,7 @@
   var pkgCode = (qs.get('pkg') || '').trim();
   var pkg = PACKAGES[pkgCode] || null;
 
-  var sumCompany = document.getElementById('sumCompany');
+  var companyInput = document.getElementById('payCompany');
   var sumPackage = document.getElementById('sumPackage');
   var sumAmount = document.getElementById('sumAmount');
   var missingBox = document.getElementById('missingBox');
@@ -48,12 +58,12 @@
 
   function packageText() {
     if (!pkg) return '—';
-    if (pkg.price === null) return pkg.label;
-    return pkg.label + ' — ' + ar(pkg.price) + ' جنيه شهرياً';
+    if (pkg.price === null) return pkg.label + ' — حسب الاتفاق';
+    return pkg.label + ' — ' + ar(pkg.price) + ' جنيه ' + (pkg.unit === 'monthly' ? 'شهرياً' : 'مرة واحدة');
   }
 
-  var ready = !!(companyName && pkg);
-  if (sumCompany) sumCompany.textContent = companyName || '—';
+  var ready = !!pkg;
+  if (companyInput && companyName) companyInput.value = companyName;
   if (sumPackage) sumPackage.textContent = packageText();
   if (sumAmount) sumAmount.textContent = ready ? amountText() : '—';
 
@@ -61,6 +71,16 @@
     if (missingBox) missingBox.hidden = false;
     if (payFlow) payFlow.hidden = true;
     return;
+  }
+
+  function currentCompany() {
+    return (companyInput && companyInput.value.trim()) || companyName || '';
+  }
+
+  if (companyInput) {
+    companyInput.addEventListener('input', function () {
+      companyInput.classList.remove('invalid');
+    });
   }
 
   /* ---------- نسخ رقم التحويل ---------- */
@@ -134,6 +154,15 @@
   if (doneBtn) {
     doneBtn.addEventListener('click', function () {
       if (!method) return;
+      if (!currentCompany()) {
+        if (companyInput) {
+          companyInput.classList.add('invalid');
+          companyInput.focus();
+          companyInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        toast('اكتب اسم الشركة الأول');
+        return;
+      }
       if (step2) {
         step2.hidden = false;
         step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -164,8 +193,8 @@
   /* ---------- رسالة واتساب ---------- */
   function message() {
     return [
-      'السلام عليكم، أنا من ' + companyName + '.',
-      'حوّلت اشتراك باقة ' + packageText() + ' في TRAVEL HUB EGYPT.',
+      'السلام عليكم، أنا من ' + currentCompany() + '.',
+      'الطلب: ' + (pkg ? pkg.label : ''),
       'المبلغ: ' + amountText(),
       'طريقة التحويل: ' + method + ' — على رقم ' + PAY_NUMBER,
       'مرفق صورة التحويل.'

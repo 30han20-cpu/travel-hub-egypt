@@ -430,3 +430,24 @@ body.has-install .toast{bottom:108px}
 .install-bar [hidden]{display:none!important}
 .permo{display:inline-block;font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-start:4px;white-space:nowrap}
 .package.featured .permo{color:rgba(255,255,255,.62)}
+
+/* management CTA */
+.mgmt-cta{margin-top:auto;text-decoration:none}
+.mgmt.bundle .mgmt-cta{margin-top:auto}
+/* company input inside pay summary */
+.sum-field{display:block;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.72);margin:4px 0 7px}
+.sum-input{
+  width:100%;padding:12px 14px;border-radius:12px;font-family:inherit;font-size:1rem;
+  background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.25);color:var(--ink);
+  margin-bottom:12px;transition:box-shadow .18s ease,border-color .18s ease;
+}
+.sum-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,76,.3)}
+.sum-input.invalid{border-color:#e2574c;box-shadow:0 0 0 3px rgba(226,87,76,.25)}
+body.has-install{padding-bottom:96px}
+.extra{cursor:pointer;text-decoration:none;color:inherit}
+.extra:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* extras as cards with a button */
+.extra{flex-direction:column;align-items:stretch;gap:12px}
+.extra-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.extra .extra-btn{width:100%;margin-top:auto}
+.extra:hover .extra-btn{border-color:var(--gold);background:rgba(201,164,76,.12)}
